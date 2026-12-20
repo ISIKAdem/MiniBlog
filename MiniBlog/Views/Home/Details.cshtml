@@ -1,0 +1,59 @@
+@model PostDetailsViewModel
+@{
+    var post = Model.Post;
+    ViewData["Title"] = post.Title;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <a asp-action="Index" class="text-decoration-none small">&larr; Tüm yazılar</a>
+
+        <article class="card shadow-sm mt-2 mb-4">
+            <div class="card-body p-4">
+                <span class="badge bg-primary mb-2">@post.Category.Name</span>
+                <h1 class="h3">@post.Title</h1>
+                <p class="text-muted small mb-4">
+                    @post.User.FullName &middot; @post.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                </p>
+                <div class="post-content text-prewrap">@post.Content</div>
+            </div>
+        </article>
+
+        <section>
+            <h2 class="h5 mb-3">Yorumlar (<span id="comment-count">@Model.Comments.Count</span>)</h2>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <!-- Bu form JavaScript ile AJAX olarak gönderilir (sayfa yenilenmez) -->
+                <form id="comment-form" asp-controller="Comments" asp-action="Add" method="post" class="card card-body mb-3">
+                    <input type="hidden" name="postId" value="@post.Id" />
+                    <label for="comment-content" class="form-label">Yorumun</label>
+                    <textarea id="comment-content" name="content" class="form-control" rows="3" maxlength="1000"
+                              placeholder="Düşüncelerini yaz..."></textarea>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <small class="text-muted"><span id="char-count">0</span> / 1000</small>
+                        <button type="submit" class="btn btn-primary">Gönder</button>
+                    </div>
+                    <div id="comment-error" class="text-danger small mt-1"></div>
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-light border">
+                    Yorum yapmak için
+                    <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">giriş yapın</a>.
+                </div>
+            }
+
+            <div id="comments">
+                @foreach (var comment in Model.Comments)
+                {
+                    <partial name="_Comment" model="comment" />
+                }
+            </div>
+            <p id="no-comments" class="text-muted" style="@(Model.Comments.Any() ? "display:none" : null)">
+                Henüz yorum yok. İlk yorumu sen yap!
+            </p>
+        </section>
+    </div>
+</div>

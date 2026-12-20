@@ -1,0 +1,18 @@
+@{
+    int code = ViewBag.Code ?? 0;
+    ViewData["Title"] = code == 404 ? "Sayfa Bulunamadı" : "Hata";
+}
+
+<div class="text-center mt-5">
+    @if (code == 404)
+    {
+        <h1 class="display-5">404</h1>
+        <p class="lead">Aradığınız sayfa bulunamadı.</p>
+    }
+    else
+    {
+        <h1 class="display-5">@code</h1>
+        <p class="lead">İsteğiniz işlenemedi.</p>
+    }
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Ana Sayfaya Dön</a>
+</div>

@@ -1,0 +1,27 @@
+@model Post
+@{
+    ViewData["Title"] = "Yazı Sil";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h2 class="mb-3">Yazı Sil</h2>
+        <div class="card shadow-sm border-danger">
+            <div class="card-body">
+                <p>Aşağıdaki yazıyı silmek istediğinize emin misiniz?</p>
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">Başlık</dt>
+                    <dd class="col-sm-9">@Model.Title</dd>
+                    <dt class="col-sm-3">Kategori</dt>
+                    <dd class="col-sm-9">@Model.Category.Name</dd>
+                    <dt class="col-sm-3">Yorum sayısı</dt>
+                    <dd class="col-sm-9">@Model.Comments.Count (yazıyla birlikte silinir)</dd>
+                </dl>
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="mt-3">
+                    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+                    <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

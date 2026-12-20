@@ -1,0 +1,29 @@
+@model Category
+@{
+    ViewData["Title"] = "Kategori Sil";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="mb-3">Kategori Sil</h2>
+        <div class="card shadow-sm border-danger">
+            <div class="card-body">
+                <p class="mb-1"><strong>@Model.Name</strong> kategorisini silmek istediğinize emin misiniz?</p>
+                @if (Model.Posts.Any())
+                {
+                    <div class="alert alert-warning mt-3 mb-3">
+                        Bu kategoride <strong>@Model.Posts.Count</strong> yazı var. İçinde yazı olan kategori silinemez.
+                    </div>
+                    <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+                }
+                else
+                {
+                    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="mt-3">
+                        <button type="submit" class="btn btn-danger">Evet, Sil</button>
+                        <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

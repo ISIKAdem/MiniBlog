@@ -1,0 +1,26 @@
+@model List<Post>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-secondary">Gösterilecek yazı bulunamadı.</div>
+}
+
+@foreach (var post in Model)
+{
+    string summary = post.Content.Length > 180 ? post.Content.Substring(0, 180) + "..." : post.Content;
+
+    <article class="card shadow-sm mb-3 post-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-primary">@post.Category.Name</span>
+                <small class="text-muted">@post.CreatedAt.ToString("dd.MM.yyyy")</small>
+            </div>
+            <h3 class="h5 card-title">
+                <a asp-controller="Home" asp-action="Details" asp-route-id="@post.Id"
+                   class="text-decoration-none stretched-link">@post.Title</a>
+            </h3>
+            <p class="card-text text-muted mb-2">@summary</p>
+            <small class="text-muted">@post.User.FullName &middot; @post.Comments.Count yorum</small>
+        </div>
+    </article>
+}
